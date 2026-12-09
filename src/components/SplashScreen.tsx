@@ -7,10 +7,14 @@
  * - Línea divisoria degradada, subtítulo "Lomos & Costillas", cinta viva "¡pide nomas!",
  *   brasas ascendentes sutiles y entrada pausada (~5.8 s) hacia la carta.
  */
-import React, {useEffect} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import {motion} from 'motion/react';
-import {ArrowRight} from 'lucide-react';
+import {ArrowRight, Music, Volume2, VolumeX} from 'lucide-react';
 import {BotanicalSwirl} from './BrandLogo';
+import {
+  createHuancaIntroPlayer,
+  HuancaAudioController,
+} from '../utils/huancaSound';
 
 interface SplashScreenProps {
   onEnter: () => void;
@@ -72,18 +76,74 @@ const EMBERS = [
 ];
 
 export const SplashScreen: React.FC<SplashScreenProps> = ({onEnter, tableNumber}) => {
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      onEnter();
-    }, 8600);
-    return () => window.clearTimeout(timer);
+  const playerRef = useRef<HuancaAudioController | null>(null);
+  const [soundState, setSoundState] = useState<'loading' | 'playing' | 'blocked' | 'muted'>(
+    'loading'
+  );
+  const userMutedRef = useRef(false);
+
+  const handleEnter = useCallback(() => {
+    playerRef.current?.stop(0.45);
+    onEnter();
   }, [onEnter]);
+
+  useEffect(() => {
+    const player = createHuancaIntroPlayer();
+    playerRef.current = player;
+
+    void player.tryStart().then((result) => {
+      if (!userMutedRef.current) {
+        setSoundState(result === 'playing' ? 'playing' : 'blocked');
+      }
+    });
+
+    const timer = window.setTimeout(() => {
+      handleEnter();
+    }, 8600);
+
+    return () => {
+      window.clearTimeout(timer);
+      player.stop(0.3);
+    };
+  }, [handleEnter]);
+
+  const handleToggleSound = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const player = playerRef.current;
+    if (!player) return;
+
+    if (soundState === 'playing') {
+      userMutedRef.current = true;
+      player.stop(0.25);
+      setSoundState('muted');
+      return;
+    }
+
+    userMutedRef.current = false;
+    const freshPlayer = createHuancaIntroPlayer();
+    playerRef.current = freshPlayer;
+    const result = await freshPlayer.tryStart();
+    setSoundState(result === 'playing' ? 'playing' : 'blocked');
+  };
+
+  const handleBackgroundUnlock = async () => {
+    if (soundState !== 'blocked' || userMutedRef.current) return;
+    const player = playerRef.current;
+    if (!player) return;
+    const result = await player.tryStart();
+    if (result === 'playing') {
+      setSoundState('playing');
+    }
+  };
 
   return (
     <motion.div
       initial={{opacity: 1, scale: 1}}
       exit={{opacity: 0, scale: 1.06}}
       transition={{duration: 1.0, ease: [0.22, 1, 0.36, 1]}}
+      onClick={() => {
+        void handleBackgroundUnlock();
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#181913] text-[#FAF7F0] overflow-hidden"
     >
       {/* Fondo fotográfico ambiental sutilísimo con brasa real del restaurante */}
@@ -186,6 +246,63 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onEnter, tableNumber}
         <BotanicalSwirl className="absolute bottom-14 -left-8 w-56 h-36 text-[#3BB8E0]/14 -rotate-12" />
       </motion.div>
 
+      {/* Control de sonido tradicional Huanca (arriba izquierda) */}
+      <motion.button
+        type="button"
+        initial={{opacity: 0, y: -6}}
+        animate={{opacity: 1, y: 0}}
+        transition={{duration: 0.6, delay: 0.35}}
+        onClick={(e) => {
+          void handleToggleSound(e);
+        }}
+        aria-label={
+          soundState === 'playing'
+            ? 'Silenciar música tradicional Huanca'
+            : 'Reproducir sonido tradicional Huanca'
+        }
+        className={`absolute top-5 left-5 z-20 min-h-[38px] px-3 py-1.5 rounded-full border text-xs font-semibold tracking-wide backdrop-blur-md cursor-pointer transition-all inline-flex items-center gap-2 ${
+          soundState === 'blocked'
+            ? 'border-[#F7922A]/70 bg-[#F7922A]/20 text-[#FDE68A] shadow-[0_0_18px_rgba(247,146,42,0.3)] animate-pulse'
+            : soundState === 'playing'
+              ? 'border-[#4FA33A]/55 bg-[#4FA33A]/20 text-[#86EFAC]'
+              : 'border-white/20 bg-black/35 text-[#D9DAD0]/85 hover:bg-white/15'
+        }`}
+      >
+        {soundState === 'playing' ? (
+          <>
+            <Volume2 className="w-3.5 h-3.5 shrink-0" />
+            <span>Sonido Huanca</span>
+            <span className="inline-flex items-end gap-[2px] h-3" aria-hidden="true">
+              <motion.span
+                animate={{height: ['4px', '11px', '5px']}}
+                transition={{duration: 0.6, repeat: Infinity}}
+                className="w-[2px] rounded-full bg-[#86EFAC]"
+              />
+              <motion.span
+                animate={{height: ['10px', '4px', '12px']}}
+                transition={{duration: 0.5, repeat: Infinity}}
+                className="w-[2px] rounded-full bg-[#F7922A]"
+              />
+              <motion.span
+                animate={{height: ['5px', '12px', '4px']}}
+                transition={{duration: 0.7, repeat: Infinity}}
+                className="w-[2px] rounded-full bg-[#EE3C8C]"
+              />
+            </span>
+          </>
+        ) : soundState === 'blocked' ? (
+          <>
+            <Music className="w-3.5 h-3.5 shrink-0 text-[#F7922A]" />
+            <span>Activar sonido Huanca</span>
+          </>
+        ) : (
+          <>
+            <VolumeX className="w-3.5 h-3.5 shrink-0" />
+            <span>Sonido</span>
+          </>
+        )}
+      </motion.button>
+
       {/* Botón Saltar discreto */}
       <motion.button
         type="button"
@@ -193,7 +310,10 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onEnter, tableNumber}
         animate={{opacity: 0.8}}
         whileHover={{opacity: 1}}
         transition={{duration: 0.7, delay: 0.8}}
-        onClick={onEnter}
+        onClick={(e) => {
+          e.stopPropagation();
+          handleEnter();
+        }}
         className="absolute top-5 right-5 z-20 min-h-[38px] px-3.5 py-1.5 rounded-full border border-white/20 bg-black/35 hover:bg-white/15 text-xs font-semibold tracking-wide text-[#FAF7F0] backdrop-blur-md cursor-pointer transition-colors"
       >
         Saltar →
@@ -346,7 +466,10 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({onEnter, tableNumber}
 
           <motion.button
             type="button"
-            onClick={onEnter}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleEnter();
+            }}
             whileHover={{scale: 1.03}}
             whileTap={{scale: 0.96}}
             className="w-full min-h-[48px] px-6 py-3 rounded-2xl bg-gradient-to-r from-[#4FA33A] to-[#2BB7A8] text-white font-bold text-sm tracking-wide shadow-[0_10px_28px_rgba(79,163,58,0.38)] inline-flex items-center justify-center gap-2 cursor-pointer"

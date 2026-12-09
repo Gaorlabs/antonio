@@ -251,7 +251,7 @@ export const MenuView: React.FC = () => {
                 transition={{duration: 0.35, delay: 0.05}}
                 className="font-script text-[26px] sm:text-[29px] text-white leading-tight drop-shadow-sm text-balance"
               >
-                ¡Oye pata! Aquí no te hagas palta,
+                ¡Oye causa! Aquí no te hagas palta,
               </motion.h1>
               <motion.div
                 initial={{opacity: 0, scale: 0.85, rotate: -4}}
