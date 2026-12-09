@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <linearGradient id="bg-tru" x1="0" y1="0" x2="320" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#CCFBF1"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bg-tru)"/>
+  <circle cx="160" cy="122" r="88" fill="#FFFFFF" stroke="#3BB8E0" stroke-width="4" stroke-opacity="0.45"/>
+  <path d="M88 122 C114 88, 178 88, 212 122 C178 156, 114 156, 88 122 Z" fill="#FB923C"/>
+  <path d="M210 122 L236 102 L236 142 Z" fill="#F97316"/>
+  <circle cx="118" cy="116" r="5" fill="#1F1F1B"/>
+  <circle cx="152" cy="154" r="12" fill="#4FA33A"/>
+  <circle cx="182" cy="150" r="10" fill="#FBBF24"/>
+  <rect x="92" y="188" width="136" height="26" rx="13" fill="#3BB8E0"/>
+  <text x="160" y="205" text-anchor="middle" fill="#1F1F1B" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">TRUCHA ANDINA</text>
+</svg>

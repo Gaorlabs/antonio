@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   SISTEMA DE DISEÑO — ANTONIO LOMOS & COSTILLAS (Huancayo, Perú)
+   Estética alegre, viva y confiable: marfil cálido, tarjetas blancas nítidas,
+   cintas inclinadas y acentos vibrantes por categoría.
+   ========================================================================== */
+
+:root {
+  --antonio-olive: #2A2B22;
+  --antonio-olive-deep: #1E1F18;
+  --antonio-cream: #FAF7F0;
+  --antonio-paper: #F2EFE6;
+  --antonio-surface: #FFFFFF;
+  --antonio-gray: #ABADA9;
+  --antonio-charcoal: #1F1F1B;
+  --antonio-ink-muted: #52524A;
+  --antonio-green: #4FA33A;
+  --antonio-green-dark: #3B8229;
+  --antonio-purple: #8E3FA0;
+  --antonio-cyan: #3BB8E0;
+  --antonio-pink: #EE3C8C;
+  --antonio-orange: #F7922A;
+  --antonio-wine: #5A1E3B;
+  --antonio-teal: #2BB7A8;
+
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+}
+
+html {
+  font-family: 'Barlow', 'Quicksand', system-ui, -apple-system, sans-serif;
+  background-color: var(--antonio-olive);
+  color: var(--antonio-charcoal);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+  touch-action: manipulation;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--antonio-olive);
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+nav,
+[role="tab"],
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.selectable-text {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-script {
+  font-family: 'Lobster', cursive, serif;
+}
+
+.font-brand-sub {
+  font-family: 'Quicksand', 'Barlow', sans-serif;
+}
+
+.font-body {
+  font-family: 'Barlow', system-ui, sans-serif;
+}
+
+/* Fondo luminoso y cálido en modo claro, verde oliva en modo oscuro */
+.paper-texture {
+  background-color: #FAF7F0;
+  background-image:
+    radial-gradient(rgba(79, 163, 58, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(247, 146, 42, 0.04) 1px, transparent 0);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
+}
+
+.dark .paper-texture {
+  background-color: #2A2B22;
+  background-image:
+    radial-gradient(rgba(217, 218, 208, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.18) 1px, transparent 0);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+}
+
+/* Fondo de portada repetido ANTONIO tono sobre tono */
+.antonio-cover-pattern {
+  background-color: #2A2B22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='80' viewBox='0 0 220 80'%3E%3Ctext x='10' y='52' fill='%23333429' font-family='Impact,Arial Black,sans-serif' font-size='44' letter-spacing='3'%3EANTONIO%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.ribbon-tag {
+  display: inline-block;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Antonio – Lomos &amp; Costillas | Carta Digital Huancayo</title>
+    <meta
+      name="description"
+      content="Aquí no te hagas palta, ¡pide nomas! Explora la carta digital de Antonio – Lomos & Costillas en El Tambo, Huancayo y haz tu pedido directo por WhatsApp."
+    />
+
+    <!-- PWA & iOS Safari -->
+    <meta name="theme-color" content="#2A2B22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Antonio" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+
+    <!-- OpenGraph / Facebook / WhatsApp -->
+    <meta property="og:type" content="restaurant.menu" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Antonio – Lomos &amp; Costillas" />
+    <meta property="og:title" content="Antonio – Lomos &amp; Costillas | Carta Digital" />
+    <meta
+      property="og:description"
+      content="Aquí no te hagas palta, ¡pide nomas! Lomos saltados al wok, costillas BBQ, típicos de barrio y más en Jr. Libertad #740, El Tambo, Huancayo."
+    />
+    <meta property="og:image" content="/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Antonio – Lomos &amp; Costillas | Carta Digital" />
+    <meta
+      name="twitter:description"
+      content="Lomos saltados al wok, costillas a la BBQ y platos típicos en Huancayo. Pide directo por WhatsApp."
+    />
+    <meta name="twitter:image" content="/og-cover.png" />
+
+    <!-- Google Fonts con preconnect y font-display=swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bebas+Neue&family=Lobster&family=Quicksand:wght@500;600;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bebas+Neue&family=Lobster&family=Quicksand:wght@500;600;700&display=swap"
+    />
+
+    <!-- Datos estructurados Schema.org: Restaurant + Menu -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Antonio – Lomos & Costillas",
+        "description": "Restaurante criollo y de barrio en Huancayo especializado en lomos saltados al wok, costillas a la BBQ, parrillas y platos típicos.",
+        "servesCuisine": ["Peruana", "Criolla", "Parrillas"],
+        "priceRange": "S/ 15 - S/ 55",
+        "telephone": "+51972636912",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Jr. Libertad #740, El Tambo (entre Juan Parra del Riego y Jr. Trujillo)",
+          "addressLocality": "Huancayo",
+          "addressRegion": "Junín",
+          "addressCountry": "PE"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "12:00",
+            "closes": "22:30"
+          }
+        ],
+        "hasMenu": {
+          "@type": "Menu",
+          "name": "Carta Principal Antonio",
+          "inLanguage": "es-PE",
+          "hasMenuSection": [
+            { "@type": "MenuSection", "name": "Pa' empezar" },
+            { "@type": "MenuSection", "name": "Pa' picar" },
+            { "@type": "MenuSection", "name": "Cómete un Lomazo" },
+            { "@type": "MenuSection", "name": "Tus Costillitas" },
+            { "@type": "MenuSection", "name": "Arma tus combinados de barrio" },
+            { "@type": "MenuSection", "name": "Los tríos y dúos irresistibles" },
+            { "@type": "MenuSection", "name": "A la parrilla" },
+            { "@type": "MenuSection", "name": "Los típicos de Antonio" },
+            { "@type": "MenuSection", "name": "Bebidas pa' los sanos" },
+            { "@type": "MenuSection", "name": "Refrescantes" },
+            { "@type": "MenuSection", "name": "Bebidas y cerveza" }
+          ]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

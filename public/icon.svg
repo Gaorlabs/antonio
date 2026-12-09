@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#2A2B22"/>
+  <rect x="28" y="28" width="456" height="456" rx="76" fill="none" stroke="#4FA33A" stroke-width="6" stroke-opacity="0.45"/>
+  <!-- Monograma ANTONIO estilizado -->
+  <g fill="#D9DAD0" transform="translate(36, 152) scale(0.84)">
+    <path d="M18 140 L10 148 L10 26 C10 14 18 8 30 8 L58 8 C66 8 72 13 72 22 L72 134 L54 134 L54 78 L30 92 L30 134 Z M30 72 L54 58 L54 26 L30 26 Z" />
+    <path d="M90 140 L84 146 L84 10 L104 10 L132 82 L132 10 L152 10 L152 134 L132 134 L104 62 L104 134 Z" />
+    <path d="M164 10 L234 10 L234 32 L226 32 L226 26 L208 26 L208 134 L188 148 L188 26 L170 26 L170 32 L164 32 Z" />
+    <path d="M246 34 C246 16 258 8 278 8 C298 8 310 16 310 34 L310 112 C310 130 298 136 278 136 C258 136 246 130 246 112 Z M266 32 L266 112 C266 117 271 120 278 120 C285 120 290 117 290 112 L290 32 C290 27 285 24 278 24 C271 24 266 27 266 32 Z" />
+    <path d="M328 140 L322 146 L322 10 L342 10 L370 82 L370 10 L390 10 L390 134 L370 134 L342 62 L342 134 Z" />
+    <path d="M406 10 L442 10 L442 26 L434 26 L434 134 L412 144 L412 26 L406 26 Z" />
+    <path d="M456 34 C456 16 468 8 488 8 C508 8 520 16 520 34 L520 112 C520 130 508 136 488 136 C468 136 456 130 456 112 Z M476 32 L476 112 C476 117 481 120 488 120 C495 120 500 117 500 112 L500 32 C500 27 495 24 488 24 C481 24 476 27 476 32 Z" />
+  </g>
+  <!-- Cinta verde "PIDE NOMAS" -->
+  <g transform="translate(126, 306) rotate(-4)">
+    <rect width="260" height="52" rx="8" fill="#4FA33A"/>
+    <text x="130" y="34" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="22" fill="#FFFFFF" letter-spacing="2">LOMOS &amp; COSTILLAS</text>
+  </g>
+</svg>

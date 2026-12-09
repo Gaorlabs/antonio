@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <linearGradient id="bg-beb" x1="0" y1="0" x2="320" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bg-beb)"/>
+  <circle cx="160" cy="122" r="86" fill="#FFFFFF" stroke="#3BB8E0" stroke-width="4" stroke-opacity="0.45"/>
+  <path d="M132 76 L188 76 L178 164 L142 164 Z" fill="#FDE68A" stroke="#0284C7" stroke-width="3"/>
+  <path d="M136 102 L184 102 L177 160 L143 160 Z" fill="#F59E0B"/>
+  <path d="M170 52 L162 110" stroke="#EE3C8C" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="186" cy="76" r="15" fill="#FBBF24" stroke="#F97316" stroke-width="4"/>
+  <rect x="96" y="188" width="128" height="26" rx="13" fill="#3BB8E0"/>
+  <text x="160" y="205" text-anchor="middle" fill="#1F1F1B" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">REFRESCANTE</text>
+</svg>

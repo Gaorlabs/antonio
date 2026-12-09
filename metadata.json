@@ -1,0 +1,6 @@
+{
+  "name": "Antonio – Lomos & Costillas",
+  "description": "Carta digital interactiva y pedidos por WhatsApp de Antonio – Lomos & Costillas en El Tambo, Huancayo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

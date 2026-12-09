@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" fill="none">
+  <defs>
+    <linearGradient id="bg-cost" x1="0" y1="0" x2="320" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bg-cost)"/>
+  <circle cx="160" cy="122" r="88" fill="#FFFFFF" stroke="#4FA33A" stroke-width="4" stroke-opacity="0.4"/>
+  <!-- Costillar glaseado BBQ + huesitos + limón/ensalada -->
+  <rect x="86" y="96" width="148" height="56" rx="24" fill="#9A3412"/>
+  <rect x="92" y="102" width="136" height="44" rx="18" fill="#C2410C"/>
+  <path d="M112 96 L112 152 M136 96 L136 152 M160 96 L160 152 M184 96 L184 152 M208 96 L208 152" stroke="#7C2D12" stroke-width="5"/>
+  <circle cx="112" cy="88" r="6.5" fill="#FEF3C7"/>
+  <circle cx="136" cy="88" r="6.5" fill="#FEF3C7"/>
+  <circle cx="160" cy="88" r="6.5" fill="#FEF3C7"/>
+  <circle cx="184" cy="88" r="6.5" fill="#FEF3C7"/>
+  <circle cx="208" cy="88" r="6.5" fill="#FEF3C7"/>
+  <circle cx="114" cy="164" r="14" fill="#4FA33A"/>
+  <circle cx="198" cy="162" r="12" fill="#FBBF24"/>
+  <rect x="96" y="188" width="128" height="26" rx="13" fill="#4FA33A"/>
+  <text x="160" y="205" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">COSTILLITAS</text>
+</svg>
