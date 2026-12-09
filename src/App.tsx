@@ -13,8 +13,14 @@ import {AnimatePresence, motion} from 'motion/react';
 import {ArrowRight, Moon, QrCode, ShoppingBag, Sun} from 'lucide-react';
 import {BottomTabBar} from './components/BottomTabBar';
 import {BrandLogo} from './components/BrandLogo';
-import {OfflineBanner, PWAInstallBanner, SWUpdateToast} from './components/PWABanners';
+import {
+  OfflineBanner,
+  PWAInstallBanner,
+  PWAInstallButton,
+  SWUpdateToast,
+} from './components/PWABanners';
 import {ProductDetailSheet} from './components/ProductDetailSheet';
+import {PullToRefresh} from './components/PullToRefresh';
 import {QRLocalSheet} from './components/QRLocalSheet';
 import {SplashScreen} from './components/SplashScreen';
 import {UpsellSheet} from './components/UpsellSheet';
@@ -159,6 +165,24 @@ function AppContent() {
     setIsAdminRoute(false);
   };
 
+  const handlePullToRefresh = async () => {
+    try {
+      sessionStorage.setItem('antonio_skip_splash_once', '1');
+      sessionStorage.setItem('antonio_return_tab', activeTab);
+      if ('caches' in window) {
+        await Promise.all([
+          window.caches.delete('antonio-api-menu-v2').catch(() => false),
+          window.caches.delete('antonio-images-v3').catch(() => false),
+        ]);
+      }
+    } catch {
+      // Continuar con recarga aunque falle storage/cache
+    }
+    window.setTimeout(() => {
+      window.location.reload();
+    }, 260);
+  };
+
   const selectedProduct =
     products.find((p) => p.id === selectedProductId) || null;
   const selectedCategory = selectedProduct
@@ -210,14 +234,14 @@ function AppContent() {
         <OfflineBanner />
 
         {/* Top Bar compacto (56px, dentro del presupuesto sticky <=15%) */}
-        <header className="sticky top-0 z-30 h-14 pt-safe px-4 bg-[#2A2B22] text-[#D9DAD0] flex items-center justify-between gap-2 border-b border-white/10 shadow-sm shrink-0 print:hidden">
+        <header className="sticky top-0 z-30 h-14 pt-safe px-3 sm:px-4 bg-[#2A2B22] text-[#D9DAD0] flex items-center justify-between gap-2 border-b border-white/10 shadow-sm shrink-0 print:hidden">
           <button
             type="button"
             onClick={() => setActiveTab('carta')}
             className="flex items-center gap-2 cursor-pointer shrink-0"
             aria-label="Ir al inicio de la carta"
           >
-            <BrandLogo className="h-7 w-auto" light />
+            <BrandLogo className="h-6 sm:h-7 w-auto" light />
           </button>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -228,8 +252,13 @@ function AppContent() {
                   : 'bg-[#5A1E3B]/60 text-[#FECDD3]'
               }`}
             >
-              {openStatus.label}
+              <span className="sm:hidden">
+                {openStatus.isOpen ? 'Abierto' : 'Cerrado'}
+              </span>
+              <span className="hidden sm:inline">{openStatus.label}</span>
             </span>
+
+            <PWAInstallButton variant="header" />
 
             <motion.button
               type="button"
@@ -237,7 +266,7 @@ function AppContent() {
               onClick={() => setQrSheetOpen(true)}
               aria-label="Crear código QR para ver la carta en el local"
               title="Crear QR para el local"
-              className="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center cursor-pointer transition-colors"
+              className="min-w-[36px] min-h-[36px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center cursor-pointer transition-colors"
             >
               <QrCode className="w-4 h-4 text-[#86EFAC]" />
             </motion.button>
@@ -249,7 +278,7 @@ function AppContent() {
               aria-label={
                 isDarkResolved ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
               }
-              className="min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center cursor-pointer transition-colors"
+              className="min-w-[36px] min-h-[36px] sm:min-w-[38px] sm:min-h-[38px] rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center cursor-pointer transition-colors"
             >
               {isDarkResolved ? (
                 <Sun className="w-4 h-4 text-[#F7922A]" />
@@ -260,32 +289,37 @@ function AppContent() {
           </div>
         </header>
 
-        {/* Contenido principal con transiciones ligeras */}
-        <main className={`flex-1 ${qrSheetOpen ? 'print:hidden' : ''}`}>
-          {!menuLoaded ? (
-            <MenuSkeleton />
-          ) : (
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{opacity: 0, y: 10, scale: 0.99}}
-                animate={{opacity: 1, y: 0, scale: 1}}
-                exit={{opacity: 0, y: -8, scale: 0.99}}
-                transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
-              >
-                {activeTab === 'carta' && <MenuView />}
-                {activeTab === 'buscar' && <SearchView />}
-                {activeTab === 'pedido' && <CartView />}
-                {activeTab === 'info' && (
-                  <InfoView
-                    onOpenAdmin={openAdmin}
-                    onOpenQR={() => setQrSheetOpen(true)}
-                  />
-                )}
-              </motion.div>
-            </AnimatePresence>
-          )}
-        </main>
+        {/* Contenido principal con Pull-to-Refresh nativo y transiciones ligeras */}
+        <PullToRefresh
+          disabled={showSplash || !!selectedProductId || qrSheetOpen}
+          onRefresh={handlePullToRefresh}
+        >
+          <main className={`flex-1 ${qrSheetOpen ? 'print:hidden' : ''}`}>
+            {!menuLoaded ? (
+              <MenuSkeleton />
+            ) : (
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab}
+                  initial={{opacity: 0, y: 10, scale: 0.99}}
+                  animate={{opacity: 1, y: 0, scale: 1}}
+                  exit={{opacity: 0, y: -8, scale: 0.99}}
+                  transition={{duration: 0.2, ease: [0.16, 1, 0.3, 1]}}
+                >
+                  {activeTab === 'carta' && <MenuView />}
+                  {activeTab === 'buscar' && <SearchView />}
+                  {activeTab === 'pedido' && <CartView />}
+                  {activeTab === 'info' && (
+                    <InfoView
+                      onOpenAdmin={openAdmin}
+                      onOpenQR={() => setQrSheetOpen(true)}
+                    />
+                  )}
+                </motion.div>
+              </AnimatePresence>
+            )}
+          </main>
+        </PullToRefresh>
 
         {/* Barra flotante persistente para invitar a confirmar el pedido */}
         <AnimatePresence>
@@ -326,8 +360,16 @@ function AppContent() {
           )}
         </AnimatePresence>
 
-        {/* Banner de instalación PWA (Android / iOS) */}
-        <PWAInstallBanner />
+        {/* Banner de instalación PWA (Android / iOS) sin solaparse con otras barras */}
+        <PWAInstallBanner
+          hideFloating={
+            showFloatingCartBar ||
+            upsellVisible ||
+            qrSheetOpen ||
+            !!selectedProductId ||
+            showSplash
+          }
+        />
 
         {/* Mini-sheet de upsell de guarniciones */}
         <UpsellSheet />

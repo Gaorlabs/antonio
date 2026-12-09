@@ -21,7 +21,7 @@ import {
   Share2,
 } from 'lucide-react';
 import {BrandLogo} from '../../components/BrandLogo';
-import {PWAInstallBanner} from '../../components/PWABanners';
+import {PWAInstallButton} from '../../components/PWABanners';
 import {useAppStore} from '../../store/useAppStore';
 import {getRestaurantOpenStatus} from '../../utils/format';
 
@@ -231,7 +231,7 @@ export const InfoView: React.FC<{
           </p>
         )}
 
-        <PWAInstallBanner showManualTrigger />
+        <PWAInstallButton variant="card" />
 
         {(settings.instagramUrl || settings.facebookUrl) && (
           <div className="flex items-center justify-center gap-4 pt-2 text-xs font-semibold text-[#52524A] dark:text-[#ABADA9]">

@@ -122,6 +122,26 @@ function applyHtmlThemeClass(isDark: boolean): void {
   }
 }
 
+function consumePullRefreshFlags(): {
+  skipSplash: boolean;
+  returnTab: MainTab | null;
+} {
+  if (typeof window === 'undefined') return {skipSplash: false, returnTab: null};
+  try {
+    const skip = sessionStorage.getItem('antonio_skip_splash_once') === '1';
+    const tab = sessionStorage.getItem('antonio_return_tab') as MainTab | null;
+    if (skip) sessionStorage.removeItem('antonio_skip_splash_once');
+    if (tab) sessionStorage.removeItem('antonio_return_tab');
+    const validTab =
+      tab && ['carta', 'buscar', 'pedido', 'info'].includes(tab) ? tab : null;
+    return {skipSplash: skip, returnTab: validTab};
+  } catch {
+    return {skipSplash: false, returnTab: null};
+  }
+}
+
+const initialRefreshFlags = consumePullRefreshFlags();
+
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
@@ -130,8 +150,8 @@ export const useAppStore = create<AppState>()(
       settings: DEFAULT_SETTINGS,
       menuLoaded: false,
 
-      showSplash: true,
-      activeTab: 'carta',
+      showSplash: !initialRefreshFlags.skipSplash,
+      activeTab: initialRefreshFlags.returnTab || 'carta',
       selectedProductId: null,
       upsellVisible: false,
       upsellSourceName: '',
